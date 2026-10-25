@@ -268,62 +268,120 @@
       .replace(/[\u2010-\u2015\u2212]/g, "-")
       .replace(/,\s*/g, ", ")
       .replace(/\s*\(expected\)/gi, " (Expected)");
+    const displayURL = (value) => String(value).replace(/^https?:\/\//i, "").replace(/\/$/, "");
+    const smallCaps = (tag, value) => {
+      const node = el(tag);
+      const text = String(value);
+      let cursor = 0;
+      for (const match of text.matchAll(/[a-z]+/g)) {
+        node.append(text.slice(cursor, match.index), el("span", match[0], "cv-smallcaps"));
+        cursor = match.index + match[0].length;
+      }
+      node.append(text.slice(cursor));
+      return node;
+    };
     const header = el("header", null, "cv-header");
-    header.append(el("h1", p.name));
+    header.append(smallCaps("h1", p.name));
     const contacts = el("p", null, "cv-contacts");
-    const contactLinks = [];
-    if (p.email) contactLinks.push(link(p.email, "mailto:" + p.email));
-    if (safeURL(p.homepage)) contactLinks.push(link("Homepage", p.homepage));
-    social.forEach(([key, label, url]) => {
-      if (key !== "email" && safeURL(url)) contactLinks.push(link(label, url));
-    });
-    contactLinks.forEach((anchor, index) => {
+    const contactData = [
+      ["Email", p.email, p.email ? "mailto:" + p.email : ""],
+      ["Homepage", displayURL(p.homepage || ""), p.homepage],
+      ["Github", displayURL(p.links?.github || ""), p.links?.github],
+    ].filter(([, , url]) => safeURL(url));
+    contactData.forEach(([label, text, url], index) => {
       const item = el("span", null, "cv-contact-item");
       if (index) {
         const separator = el("span", "|", "cv-contact-separator");
         separator.setAttribute("aria-hidden", "true");
         item.append(separator);
       }
-      item.append(anchor);
+      item.append(label + ": ", link(text, url));
       contacts.append(item);
     });
-    if (contactLinks.length) header.append(contacts);
+    if (contactData.length) header.append(contacts);
     contents.push(header);
+
     function section(title, nodes) {
       if (!nodes.length) return;
       const block = el("section", null, "cv-section");
-      block.append(el("h2", title), ...nodes);
+      const rule = el("hr", null, "cv-rule");
+      rule.setAttribute("aria-hidden", "true");
+      block.append(smallCaps("h2", title), rule, ...nodes);
       contents.push(block);
     }
-    function cvExperience(item) {
-      const entry = el("div", null, "cv-entry");
+    function cvEducation(item) {
+      const entry = el("article", null, "cv-entry cv-education");
       const heading = el("div", null, "cv-entry-heading");
-      heading.append(el("strong", cvText(item.title)));
+      heading.append(el("strong", cvText(item.organization)));
       if (item.period) heading.append(el("span", cvText(item.period), "cv-entry-period"));
       entry.append(heading);
-      const affiliation = join([cvText(item.organization), cvText(item.location)]);
-      if (affiliation) entry.append(el("p", affiliation, "cv-entry-affiliation"));
-      list(item.details).forEach((detail) => entry.append(detailNode("p", detail)));
+      if (item.title) entry.append(el("p", cvText(item.title), "cv-entry-degree"));
+      list(item.details).forEach((detail) => {
+        const paragraph = detailNode("p", detail);
+        paragraph.classList.add("cv-entry-detail");
+        entry.append(paragraph);
+      });
       return entry;
     }
-    section("Education", education.map((item) => educationEntry({
-      ...item,
-      organization: cvText(item.organization),
-      title: cvText(item.title),
-      location: cvText(item.location),
-      period: cvText(item.period),
-    })));
-    section("Research interests", research.length ? [el("p", research.join(", "))] : []);
-    const cvPublications = el("div", null, "publication-list");
-    cvPublications.append(...papers.map(publicationEntry));
-    section(papers.length === 1 ? "Publication" : "Publications", papers.length ? [cvPublications] : []);
+    function cvExperience(item) {
+      const entry = el("article", null, "cv-entry");
+      const heading = el("div", null, "cv-entry-heading");
+      const label = el("p", null, "cv-entry-label");
+      label.append(el("strong", cvText(item.title)));
+      if (item.organization) label.append("  " + cvText(item.organization));
+      heading.append(label);
+      if (item.period) heading.append(el("span", cvText(item.period), "cv-entry-period"));
+      entry.append(heading);
+      list(item.details).forEach((detail) => {
+        const paragraph = detailNode("p", detail);
+        paragraph.classList.add("cv-entry-detail");
+        entry.append(paragraph);
+      });
+      return entry;
+    }
+    function cvPublication(paper) {
+      const entry = el("article", null, "cv-paper");
+      const title = el("p", null, "cv-paper-title");
+      const titleText = "“" + paper.title + "”";
+      title.append(safeURL(paper.paperUrl) ? link(titleText, paper.paperUrl) : titleText);
+      const authorLine = el("p", null, "cv-paper-authors");
+      const allAuthors = list(paper.authors);
+      const indexes = allAuthors.length > 6
+        ? allAuthors.map((_, index) => index)
+          .filter((index) => index < 3 || allAuthors[index].me || index === allAuthors.length - 1)
+        : undefined;
+      authorLine.append(authors(paper, indexes));
+      const venueLine = el("p", null, "cv-paper-venue");
+      venueLine.append(el("em", venue(paper)));
+      entry.append(title, authorLine, venueLine);
+      return entry;
+    }
+
+    section("Education", education.map(cvEducation));
+    if (papers.length) {
+      const publications = [];
+      if (safeURL(p.links?.scholar)) {
+        const scholar = el("p", null, "cv-scholar");
+        scholar.append("Full list at Google Scholar: ", link(p.links.scholar, p.links.scholar));
+        publications.push(scholar);
+      }
+      publications.push(...papers.map(cvPublication));
+      section("Publications", publications);
+    }
     section("Experience", experience.map(cvExperience));
+    section("Awards", awards.map((award) => {
+      const line = el("p", null, "cv-award");
+      const match = String(award).match(/^(\d{4})\s*[·,:-]\s*(.+)$/);
+      if (match) line.append(el("span", cvText(match[2])), el("span", match[1], "cv-entry-period"));
+      else line.append(cvText(award));
+      return line;
+    }));
+    section("Research Interests", research.length ? [el("p", research.join(", "), "cv-text")] : []);
     section("Skills", list(p.skills).map((skill) => {
-      const line = el("p");
+      const line = el("p", null, "cv-text");
       line.append(el("strong", skill.label + ": "), list(skill.items).join(", "));
       return line;
     }));
-    section("Awards", awards.map((award) => el("p", award)));
     cv.replaceChildren(...contents);
   }
 })();

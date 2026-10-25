@@ -59,7 +59,7 @@ About Me 现在完全由你写出的文字决定。修改侧栏的 role、depart
 | researchExperience | 科研、实习或工作经历 | CV 的 Experience；showOnHomepage: true 时也出现在主页 Experience |
 | skills | 技能，没有就写 [] | 仅 CV |
 | awards | 获奖经历；没有就写 [] | 主页、CV |
-| lastUpdated | 更新月份，如 Oct 2026 | 两页 |
+| lastUpdated | 更新月份，如 Oct 2026 | 仅主页 |
 | templatePreview | 真实资料填完后将 true 改为 false | 隐藏主页的模板提示；CV 不再显示模板提示 |
 
 当前任职学校和过去教育记录是不同事实，请分别维护；每一条教育记录只需填写一次，会同步到两页。
@@ -83,13 +83,13 @@ researchInterests: ["方向一", "方向二", "方向三"],
 
 新增论文：在 publications 的方括号内复制一整条花括号记录，记录之间用英文逗号分隔。主页、CV 和每篇论文的 Copy citation 都会同步更新。
 
-主页与 CV 共用同一套无边框的论文条目结构和精简作者规则，CV 的字号与间距按简历紧凑排版。作者不超过 6 位时直接显示全部姓名；超过 6 位时，默认显示前三位、所有标有 me: true 的本人署名以及最后一位，中间省略部分用省略号标记，实际顺序始终不变。鼠标停在精简名单的本人姓名上可查看真实位次，点击 Show all … authors 可展开完整名单，再次点击可收起。打印或另存为 PDF 时保持精简名单。完整作者信息仍保存在资料文件中，复制引用始终使用全部作者。
+主页与 CV 使用同一份论文资料、作者顺序和精简作者规则。作者不超过 6 位时显示全部姓名；超过 6 位时显示前三位、所有标有 me: true 的本人署名以及最后一位，中间使用省略号，实际顺序不变。主页保留 Show all … authors 和 Copy citation，复制引用使用全部作者。CV 则按参考简历使用纯文字引文：引号中的标题、精简作者名单、斜体发表信息；本人姓名加下划线，不再出现按钮或作者展开控件。CV 标题可点击打开论文，Google Scholar 完整列表链接放在 Publications 标题下。
 
 每篇论文只需填写标题、作者、年份、发表平台和链接；不再填写 type、summary 或 status。配图 image 是可选项，没有配图时卡片会以纯文字排版。
 
 ### 教育、科研经历与空栏目
 
-每条记录包含 period（时间）、title（学位/职位）、organization（机构）、location（地点）、details（补充说明列表）。教育经历在主页和 CV 中共用排版；科研经历的 details 在 CV 中排成项目列表，在主页中使用简洁段落。
+每条记录包含 period（时间）、title（学位/职位）、organization（机构）、location（地点）、details（补充说明列表）。同一份记录同步到主页和 CV；主页采用网页布局，CV 按参考简历使用紧凑的纯文字条目，日期靠右、学位斜体、补充说明缩进。地点仍保存在资料中，CV 不额外重复地点行。
 
 教育记录可选填 logo（校徽图片路径），例如：
 
@@ -105,7 +105,7 @@ education: [
 ],
 ```
 
-校徽显示在学校信息左侧，主页与 CV 自动同步；手机端会把时间移到学校名称下方。新增学校时，上传对应图片后修改该条记录的 logo；留空或删除 logo 字段即可使用无校徽排版，不需要改 HTML。图片加载失败时会自动隐藏校徽并收回占位。
+校徽只显示在主页的学校信息左侧；CV 为匹配参考简历，使用纯文字教育经历，不显示校徽。手机端会把时间移到学校名称下方。新增学校时，上传图片后修改该条记录的 logo；留空或删除 logo 字段即可使用无校徽排版。图片加载失败时会自动隐藏校徽并收回占位。
 
 吉林大学校徽来自[吉林大学官网的校徽页面](https://www.jlu.edu.cn/info/1010/7275.htm)，资源保存在 assets/jilin-university.gif，不依赖外部图片链接。
 
@@ -133,11 +133,13 @@ news: [],
 
 ## PDF 导出
 
-CV 采用独立的正式简历排版：居中姓名，下一行集中展示邮箱、Homepage、Google Scholar、GitHub、ORCID、LinkedIn 和 X；手机端空间不足时自动换行。页首不再重复身份、院系与城市，不再显示模板预览提示、Curriculum vitae 装饰标题或预填的更新时间。
+CV 的版式以 [Qiusi Zhan 的参考 PDF](https://zqs1943.github.io/images/Resume_QiusiZhan.pdf) 为准：相同的 TeX Gyre Termes X 字体、Letter 纸张、半英寸左右页边距、正常字重的小型大写栏目标题和细横线、紧凑条目与右对齐日期。姓名居中，下一行仅保留带标签的 Email、Homepage、Github 完整地址；Google Scholar 在 Publications 栏目下。其他社交链接仍保留在主页。手机端空间不足时自动换行。
+
+CV 样式独立保存在 cv.css，不再继承主页的配色和卡片样式。字体保存在 assets/fonts/，随网站加载，其来源、版权和许可见该目录的 NOTICE.md、GUST-FONT-LICENSE.txt 和 LPPL-1.3c.txt。
 
 模板中的技能示例已清空为 skills: []。只填写真实且希望展示的技能；没有填写时 Skills 栏目自动隐藏。教育、科研、论文、研究兴趣与获奖记录仍从同一份资料自动同步，不需要分别维护。
 
-打开在线 CV，点击 Print / Save PDF，在打印窗口选择“另存为 PDF”。建议用 A4，关闭浏览器自带页眉页脚；页面按钮和导航不会打印。
+打开在线 CV，点击 Print / Save PDF，在打印窗口选择“另存为 PDF”。为匹配参考版式，使用 Letter 纸张、默认 CSS 页边距，并关闭浏览器自带页眉页脚；工具栏不会打印。也可以选择 A4，但纸张比例将与参考不同。
 
 **自动更新的是在线 CV，不是已下载的 PDF。** 网站更新后请重新导出最新 PDF。目前没有自动生成或托管 cv.pdf。
 
@@ -159,6 +161,7 @@ CV 采用独立的正式简历排版：居中姓名，下一行集中展示邮�
 - profile-render.js：共用排版逻辑。
 - index.html / cv.html：页面结构。
 - styles.css：样式与打印规则。
+- cv.css：CV 独立版式与 Letter 打印规则。
 - script.js：菜单、链接提示、引用复制。
 - .nojekyll：静态发布标记，请保留。
 
