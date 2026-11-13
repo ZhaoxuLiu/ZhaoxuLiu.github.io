@@ -30,20 +30,20 @@ window.ACADEMIC_PROFILE = {
   // 这块文字完全由你控制；姓名、身份、学校、研究方向、邮箱不会自动拼接进来。
   // 正文里写出的邮箱会自动变成可点击链接。不需要写 HTML。
   about: `
-I am currently a Undergraduate Student · Researcher in School of Artificial Intelligence at Jilin University.
+I am currently an Undergraduate Student · Researcher in School of Artificial Intelligence at Jilin University.
 
-Currently,my research interests focus on self-evolving agent,recursive self-improvement, and skills
+Currently, my research interests focus on self-evolving agent,recursive self-improvement, and multi-agent systems. 
 
-I am always glad to exchange ideas about research and potential collaboration. Contact me at zhaoxvliu@gmail.com.
+I am always glad to exchange ideas about research and potential collaborations. Contact me at zhaoxvliu@gmail.com.
 `,
   // ==================== About Me 编辑区结束 ====================
 
-  researchInterests: ["LLM-based Agent", "Self-evolving Agent", "Recursive Self-Improvement"],
+  researchInterests: ["Self-evolving Agent", "Recursive Self-Improvement", "Multi-Agent Systems"],
 
   // 新闻只在主页展示，不会加入 CV。没有新闻时填写 []。
   news: [
     { date: "2026-08", text: "Our survey on graph engineering is now available online." },
-    { date: "2026-05", text: "We are awarded Finalist at MCM/ICM." },
+    { date: "2026-05", text: "We are awarded Finalist(Top 1-2%) at MCM/ICM." },
   ],
 
   // 论文顺序和作者顺序均按下面填写的顺序展示，不会自动调整。
@@ -123,5 +123,5 @@ I am always glad to exchange ideas about research and potential collaboration. C
 
   // 以下仅用于 CV；没有内容时填写 []，不必为了填满页面编造经历。
   skills: [], // 已清空模板技能；以后只填写希望在 CV 中展示的真实技能。
-  awards: ["2026 · Finalist, MCM/ICM"], // 例如 ["2026 · 奖项名称 · 颁发机构"]
+  awards: ["2026 · Finalist(Top 1-2%), MCM/ICM"], // 例如 ["2026 · 奖项名称 · 颁发机构"]
 };
