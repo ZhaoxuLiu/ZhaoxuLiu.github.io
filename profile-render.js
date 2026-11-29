@@ -152,7 +152,7 @@
   document.querySelectorAll(".preview-note").forEach((node) => { node.hidden = !p.templatePreview; });
   document.querySelectorAll("[data-social]").forEach((node) => {
     const key = node.dataset.social;
-    const url = key === "cv" ? "cv.html" : social.find((entry) => entry[0] === key)?.[2];
+    const url = key === "cv" ? "cv.pdf?v=__CV_PDF_VERSION__" : social.find((entry) => entry[0] === key)?.[2];
     node.href = safeURL(url) || "#";
     node.hidden = !safeURL(url) && !p.templatePreview;
     if (!safeURL(url)) node.dataset.placeholderLink = "";

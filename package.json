@@ -1,0 +1,16 @@
+{
+  "name": "zhaoxu-liu-academic-homepage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Build the academic homepage and an up-to-date CV PDF together.",
+  "scripts": {
+    "build": "node scripts/build-site.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

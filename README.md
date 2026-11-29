@@ -2,19 +2,21 @@
 
 主页：https://zhaoxuliu.github.io/
 
-在线 CV：https://zhaoxuliu.github.io/cv.html
+CV PDF：https://zhaoxuliu.github.io/cv.pdf
 
-## 修改一次，两页同步
+HTML 排版预览：https://zhaoxuliu.github.io/cv.html
 
-所有个人资料都在 **profile.js**。主页和在线 CV 会读取同一份资料，不需要分别维护。
+## 修改一次，主页与 PDF 自动同步
+
+所有个人资料都在 **profile.js**。每次提交到 main 后，GitHub Actions 会读取同一份资料，生成 CV PDF，并将主页和 PDF 一起部署，不需要分别维护。
 
 这不是访客可编辑的后台：你登录 GitHub 后，在 GitHub 网页修改资料，普通访客只能查看。
 
 1. 打开仓库中的 profile.js，点击铅笔图标（Edit this file）。
 2. 按中文注释修改资料，保留英文引号、逗号和括号。
 3. 点击 Commit changes，填写说明，提交到 main。
-4. 等待仓库 Actions 中的 Pages 部署完成。
-5. 刷新主页和 CV；仍显示旧内容时使用 Ctrl+F5。
+4. 等待仓库 Actions 中的 Publish homepage and CV PDF 工作流全部成功。
+5. 刷新主页；点击页首或侧栏 CV 会直接打开 PDF。CV 地址附带构建版本，避免复用旧 PDF 缓存；必要时使用 Ctrl+F5。
 
 [直接编辑资料](https://github.com/ZhaoxuLiu/ZhaoxuLiu.github.io/edit/main/profile.js)
 
@@ -139,9 +141,19 @@ CV 样式独立保存在 cv.css，不再继承主页的配色和卡片样式。�
 
 模板中的技能示例已清空为 skills: []。只填写真实且希望展示的技能；没有填写时 Skills 栏目自动隐藏。教育、科研、论文、研究兴趣与获奖记录仍从同一份资料自动同步，不需要分别维护。
 
-打开在线 CV，点击 Print / Save PDF，在打印窗口选择“另存为 PDF”。为匹配参考版式，使用 Letter 纸张、默认 CSS 页边距，并关闭浏览器自带页眉页脚；工具栏不会打印。也可以选择 A4，但纸张比例将与参考不同。
+主页的两个 CV 链接都直接打开 cv.pdf。PDF 由 GitHub Actions 中的 Chromium 自动从 cv.html 导出，沿用现有字体、Letter 纸张和排版；修改 profile.js 后无需手动上传 PDF。修改 cv.css、profile-render.js、字体或其他网站文件，也会重新构建。
 
-**自动更新的是在线 CV，不是已下载的 PDF。** 网站更新后请重新导出最新 PDF。目前没有自动生成或托管 cv.pdf。
+自动流程先检查 JavaScript 语法、CV 是否成功渲染及字体是否完整加载，再生成 PDF，最后将网站和 PDF 一起发布。若资料有漏引号等错误，工作流会失败，线上继续保留上一版完整网站和 PDF；修复后重新提交即可。
+
+网站中的 cv.pdf 是最新成功部署版本。**已下载到你电脑上的旧 PDF 不会被远程替换**，需要从官网重新打开或下载。cv-build.json 记录来源提交和 PDF 哈希，便于排查更新问题。
+
+cv.html 仍保留为排版预览。如需手动导出，可打开它并点击 Print / Save PDF。为匹配参考版式，选择 Letter 纸张、默认 CSS 页边距，并关闭浏览器自带页眉页脚；工具栏不会打印。
+
+### 自动发布配置
+
+仓库 Settings → Pages → Build and deployment → Source 必须选择 **GitHub Actions**。工作流在 .github/workflows/pages.yml，依赖版本在 package-lock.json。使用 GitHub 自动提供的短期 GITHUB_TOKEN，仅授予构建读取、Pages 发布和部署身份验证所需权限，不需要个人令牌或额外服务。
+
+生成的 PDF 和网站位于构建产物 _site，不会反向提交到 main，避免自动提交循环。每次构建来自同一个提交，发布成功后网站与 PDF 一起切换。
 
 ## 常见问题
 
@@ -162,7 +174,12 @@ CV 样式独立保存在 cv.css，不再继承主页的配色和卡片样式。�
 - index.html / cv.html：页面结构。
 - styles.css：样式与打印规则。
 - cv.css：CV 独立版式与 Letter 打印规则。
+- scripts/build-site.mjs：校验资料、生成 PDF 并准备静态网站。
+- .github/workflows/pages.yml：每次提交自动构建和发布。
+- package.json / package-lock.json：锁定构建依赖，不需要日常修改。
 - script.js：菜单、链接提示、引用复制。
 - .nojekyll：静态发布标记，请保留。
 
-直接打开 index.html / cv.html 即可预览，也可用任意静态服务器。无需数据库、登录后台或构建步骤，页面内容需要浏览器启用 JavaScript。
+直接打开源文件可预览 HTML，但源码中的 __CV_PDF_VERSION__ 是构建占位符，只有构建后才会替换为真实版本并生成 PDF。日常在 GitHub 修改资料无需在电脑上安装任何工具。
+
+本地完整构建：使用 Node.js 22 或更新版本，先运行 npm ci 和 npx playwright install chromium，再运行 npm run build。输出目录为 _site，可使用任意静态服务器预览。构建不会删除现有文件；若 _site 已非空，可以运行 npm run build -- _site-preview2 选择一个新的输出目录。
