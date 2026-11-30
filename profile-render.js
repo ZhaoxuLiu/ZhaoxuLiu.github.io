@@ -107,22 +107,11 @@
     return container;
   }
   const venue = (paper) => join([paper.venue, paper.year], ", ");
-  const citation = (paper) => join([
-    list(paper.authors).map((a) => a.name).join(", "),
-    paper.title,
-    venue(paper),
-  ], ". ") + ".";
-  function paperLinks(paper, copyButton = false) {
+  function paperLinks(paper) {
     const container = el("div", null, "publication-links");
     [["Paper", paper.paperUrl], ["Project", paper.projectUrl]].forEach(([label, url]) => {
       if (safeURL(url) || p.templatePreview) container.append(link(label + " ↗", url));
     });
-    if (copyButton) {
-      const button = el("button", "Copy citation", "text-button");
-      button.type = "button";
-      button.dataset.citation = citation(paper);
-      container.append(button);
-    }
     return container;
   }
   function publicationEntry(paper) {
@@ -140,7 +129,7 @@
     }
     const copy = el("div", null, "publication-copy");
     copy.append(el("h3", paper.title), publicationAuthors(paper), el("p", venue(paper), "venue"));
-    copy.append(paperLinks(paper, true));
+    copy.append(paperLinks(paper));
     entry.append(copy);
     return entry;
   }

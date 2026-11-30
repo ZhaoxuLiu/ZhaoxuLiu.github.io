@@ -58,7 +58,7 @@ About Me 现在完全由你写出的文字决定。修改侧栏的 role、depart
 | researchInterests | 三个简洁研究关键词 | 主页 Research Interests |
 | researchStatement | 用几句话介绍研究兴趣 | CV 的 Research Interests，位于 Education 前 |
 | news | 日期与新闻，最近的在前 | 仅主页 |
-| publications | 论文记录，按希望展示的顺序填写 | 主页、CV、复制引用 |
+| publications | 论文记录，按希望展示的顺序填写 | 主页、CV |
 | openSourceProjects | 项目名称、仓库链接、个人身份、资源介绍及带日期的 stars 数 | CV 的独立 Open-source Projects |
 | education | 学校、学位、专业和就读时间，最近的在前 | 主页与 CV 的 Education |
 | researchExperience | 科研、实习或工作经历 | CV 的 Experience；showOnHomepage: true 时也出现在主页 Experience |
@@ -87,9 +87,9 @@ researchInterests: ["方向一", "方向二", "方向三"],
 - paperUrl / projectUrl：论文链接、项目地址；没有项目就留空字符串。
 - image：可选的配图路径，没有就留空字符串。
 
-新增论文：在 publications 的方括号内复制一整条花括号记录，记录之间用英文逗号分隔。主页、CV 和每篇论文的 Copy citation 都会同步更新。
+新增论文：在 publications 的方括号内复制一整条花括号记录，记录之间用英文逗号分隔。主页和 CV 会同步更新。论文条目只显示已填写的 Paper、Project 链接；现有和以后新增的论文都不显示复制引用按钮。
 
-主页与 CV 使用同一份论文资料、作者顺序和精简作者规则。作者不超过 6 位时显示全部姓名；超过 6 位时显示前三位、所有 coFirst: true 的共同一作、标有 me: true 的本人署名以及最后一位，中间使用省略号，实际顺序不变。主页保留 Show all … authors 和 Copy citation，复制引用使用全部作者。CV 使用加粗论文标题、精简作者名单和斜体发表信息，本人姓名加粗，标题可点击打开论文。Google Scholar 链接放在 CV 顶部联系方式行。
+主页与 CV 使用同一份论文资料、作者顺序和精简作者规则。作者不超过 6 位时显示全部姓名；超过 6 位时显示前三位、所有 coFirst: true 的共同一作、标有 me: true 的本人署名以及最后一位，中间使用省略号，实际顺序不变。主页保留 Show all … authors 用于展开完整作者名单。CV 使用加粗论文标题、精简作者名单和斜体发表信息，本人姓名加粗，标题可点击打开论文。Google Scholar 链接放在 CV 顶部联系方式行。
 
 每篇论文只需填写标题、作者、年份、发表平台和链接；不再填写 type、summary 或 status。配图 image 是可选项，没有配图时卡片会以纯文字排版。
 

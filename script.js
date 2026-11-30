@@ -35,15 +35,6 @@ document.querySelectorAll("[data-placeholder-link]").forEach((link) => {
   });
 });
 
-document.querySelectorAll("[data-citation]").forEach((button) => button.addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(button.dataset.citation);
-    showToast("Citation copied.");
-  } catch {
-    showToast("Copy unavailable in this preview.");
-  }
-}));
-
 const pageSections = [...document.querySelectorAll("main section[id]")];
 const navLinks = [...document.querySelectorAll('.site-nav a[href^="#"]')];
 
