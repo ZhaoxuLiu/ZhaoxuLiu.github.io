@@ -84,6 +84,7 @@ researchInterests: ["方向一", "方向二", "方向三"],
 - 作者 name 应与论文署名完全一致，不随网站显示姓名自动改变。
 - 共同一作在对应作者后添加 coFirst: true，自动显示上标 †；Publications 下方自动出现“†: Co-first Author”。me: true 只突出本人，不表示共同一作。标记均应以论文实际署名为准。
 - year / venue：年份与期刊、会议或预印本平台。
+- submission：可选的实际投稿状态，例如 "Submitted to ACM TIST" 或 "Submitted to ACM CSUR"。主页和 CV 会在 arXiv 信息后同步展示；留空或删除此字段则隐藏。请随实际投稿进度更新，不把尚未录用的稿件写为已录用。
 - paperUrl / projectUrl：论文链接、项目地址；没有项目就留空字符串。
 - image：可选的配图路径，没有就留空字符串。
 

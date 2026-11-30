@@ -73,6 +73,7 @@ I am always glad to exchange ideas about research and potential collaborations. 
       ],
       year: "2026",
       venue: "arXiv:2611.37168",
+      submission: "Submitted to ACM TIST",
       image: "",
       paperUrl: "https://arxiv.org/abs/2611.37168",
       projectUrl: "https://github.com/DEEP-JLU/Awesome-RSI",
@@ -120,6 +121,7 @@ I am always glad to exchange ideas about research and potential collaborations. 
       ],
       year: "2026",
       venue: "arXiv:2608.21156",
+      submission: "Submitted to ACM CSUR",
       image: "", // 可选：assets/paper-figure.png
       paperUrl: "https://arxiv.org/abs/2608.21156",
       projectUrl: "https://github.com/DEEP-JLU/Awesome-Graph-Engineering",

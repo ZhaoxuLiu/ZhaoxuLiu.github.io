@@ -106,7 +106,7 @@
     container.append(details, printLine);
     return container;
   }
-  const venue = (paper) => join([paper.venue, paper.year], ", ");
+  const venue = (paper) => join([join([paper.venue, paper.year], ", "), paper.submission], " · ");
   function paperLinks(paper) {
     const container = el("div", null, "publication-links");
     [["Paper", paper.paperUrl], ["Project", paper.projectUrl]].forEach(([label, url]) => {
