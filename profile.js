@@ -4,11 +4,12 @@
 // 此文件会公开，请勿填写密码、身份证号、家庭住址等私密信息。
 window.ACADEMIC_PROFILE = {
   // 所有占位内容换成真实资料后改为 false，隐藏模板提示。
-  templatePreview: true,
-  lastUpdated: "Oct 2026",
+  templatePreview: false,
+  lastUpdated: "Nov 2026",
 
   name: "Zhaoxu Liu",
   role: "Undergraduate Student · Researcher",
+  cvHeadline: "Undergraduate at Jilin University", // CV 姓名下方的身份介绍。
   department: "School of Artificial Intelligence",
   institution: "Jilin University",
   location: "Changchun, China",
@@ -38,6 +39,7 @@ I am always glad to exchange ideas about research and potential collaborations. 
 `,
   // ==================== About Me 编辑区结束 ====================
 
+  researchStatement: "My research interests lie in self-evolving agents, recursive self-improvement, and multi-agent systems. I am particularly interested in how agents can learn from experience and feedback to improve their capabilities, both individually and through collaboration. These interests span adaptation within individual agents and coordination across multiple agents, connecting individual improvement with system-level intelligence.", // CV 研究概述；仅展开已确认的研究兴趣，不描述尚未确认的工作或成果。
   researchInterests: ["Self-evolving Agent", "Recursive Self-Improvement", "Multi-Agent Systems"],
 
   // 新闻只在主页展示，不会加入 CV。没有新闻时填写 []。
@@ -49,14 +51,40 @@ I am always glad to exchange ideas about research and potential collaborations. 
   // 论文顺序和作者顺序均按下面填写的顺序展示，不会自动调整。
   publications: [
     {
-      title: "Graph Engineering in the Era of LLM Agents: From Individual Intelligence to System Intelligence",
-      // 按论文实际顺序填写全部作者，人数不限；name 与论文署名完全一致。
-      // 本人加 me: true；超过 6 人时主页和 CV 默认精简，可展开全部；复制引用保留完整名单。
+      title: "What Improves, Who Drives It: A Roadmap Towards Reliable Recursive Self-Improvement",
+      // 按 arXiv:2611.37168 首页核对；coFirst: true 以 † 标记共同一作。
       authors: [
-        { name: "Yuyuan Feng" },
-        { name: "Zhishang Xiang" },
+        { name: "Zhaoxu Liu", me: true, coFirst: true },
+        { name: "Yuyuan Feng", coFirst: true },
+        { name: "Sihan Huang" },
+        { name: "Haocong Niu" },
         { name: "Chaobin Yang" },
-        { name: "Qichao Ma" },
+        { name: "Yujing Zhang" },
+        { name: "Chang Yang" },
+        { name: "Wei Chen" },
+        { name: "Jiwei Zheng" },
+        { name: "Jiao Li" },
+        { name: "Zhihong Zhang" },
+        { name: "Xiao Huang" },
+        { name: "Xin Wang" },
+        { name: "Qinggang Zhang" },
+        { name: "Yi Chang" },
+      ],
+      year: "2026",
+      venue: "arXiv:2611.37168",
+      image: "",
+      paperUrl: "https://arxiv.org/abs/2611.37168",
+      projectUrl: "",
+    },
+    {
+      title: "Graph Engineering in the Era of LLM Agents: From Individual Intelligence to System Intelligence",
+      // 按论文首页核对：前四位为共同一作，以 coFirst: true 统一标为 †。
+      // 本人加 me: true；主页和 CV 保留所有共同一作、本人及首尾作者；主页可展开全部，复制引用保留完整名单。
+      authors: [
+        { name: "Yuyuan Feng", coFirst: true },
+        { name: "Zhishang Xiang", coFirst: true },
+        { name: "Chaobin Yang", coFirst: true },
+        { name: "Qichao Ma", coFirst: true },
         { name: "Zerui Chen" },
         { name: "Yujing Zhang" },
         { name: "Ke Huang" },
@@ -97,12 +125,26 @@ I am always glad to exchange ideas about research and potential collaborations. 
     },
   ],
 
+  // CV 的独立开源项目模块。描述项目本身；个人身份只写已确认的事实。
+  // stars 是核查时的仓库总数，starsAsOf 记录核查日期，不代表个人贡献数量。
+  openSourceProjects: [
+    {
+      name: "Awesome-Graph-Engineering",
+      url: "https://github.com/DEEP-JLU/Awesome-Graph-Engineering",
+      stars: 423,
+      starsAsOf: "2026-11-29",
+      role: "Co-author of the associated survey",
+      description: "Companion resource collection for the Graph Engineering survey, covering research papers, benchmarks, and open-source projects on LLM agents.",
+    },
+  ],
+
   // 教育经历同步到主页和 CV。请按最近的经历在前排序。
   education: [
     {
       period: "2024 — 2028(expected)",
-      title: "B.Eng, Artificial Intelligence",
+      title: "Bachelor of Engineering in Artificial Intelligence",
       organization: "Jilin University",
+      department: "School of Artificial Intelligence",
       logo: "assets/jilin-university.gif", // 可选：校徽图片路径；留空则不显示校徽。
       location: "Changchun,China",
     },
@@ -121,7 +163,19 @@ I am always glad to exchange ideas about research and potential collaborations. 
     },
   ],
 
-  // 以下仅用于 CV；没有内容时填写 []，不必为了填满页面编造经历。
+  // 技能仅用于 CV；没有内容时填写 []。
   skills: [], // 已清空模板技能；以后只填写希望在 CV 中展示的真实技能。
-  awards: ["2026 · Finalist(Top 1-2%), MCM/ICM"], // 例如 ["2026 · 奖项名称 · 颁发机构"]
+  // 获奖记录只维护这一处，同时更新主页与 CV。
+  awards: [
+    {
+      competition: "MCM/ICM",
+      role: "Team Captain",
+      result: "Finalist (Top 1-2%)",
+      year: "2026",
+      details: [
+        "Mathematical Contest in Modeling / Interdisciplinary Contest in Modeling",
+        "Organizer: [COMAP](https://www.contest.comap.com/undergraduate/contests/mcm/contests/2026/results/)",
+      ],
+    },
+  ],
 };

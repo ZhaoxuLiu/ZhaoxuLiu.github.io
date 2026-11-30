@@ -47,16 +47,19 @@ About Me 现在完全由你写出的文字决定。修改侧栏的 role、depart
 | 字段 | 填什么 | 展示位置 |
 | --- | --- | --- |
 | name | 网站显示姓名，可使用中文 | 主页、CV、浏览器标题 |
-| role | 真实身份，例如 Master's Student | 主页侧栏、CV |
+| role | 真实身份，例如 Master's Student | 主页侧栏 |
+| cvHeadline | CV 姓名下方的完整身份介绍 | 仅 CV |
 | department / institution | 院系与学校全称 | 主页侧栏、CV |
 | location / email | 城市国家、愿意公开的邮箱 | 主页、CV |
 | homepage | 完整的个人主页网址 | CV 顶部的独立联系方式行 |
 | photo | 上传后的照片路径，如 assets/portrait.jpg；可留空 | 主页 |
 | links | 各平台的完整 HTTPS 个人主页地址 | 主页、CV |
 | about | 一整块完整简介；用空行分段 | 主页 About Me |
-| researchInterests | 三个简洁研究关键词 | 主页 Research Interests、CV |
+| researchInterests | 三个简洁研究关键词 | 主页 Research Interests |
+| researchStatement | 用几句话介绍研究兴趣 | CV 的 Research Interests，位于 Education 前 |
 | news | 日期与新闻，最近的在前 | 仅主页 |
 | publications | 论文记录，按希望展示的顺序填写 | 主页、CV、复制引用 |
+| openSourceProjects | 项目名称、仓库链接、个人身份、资源介绍及带日期的 stars 数 | CV 的独立 Open-source Projects |
 | education | 学校、学位、专业和就读时间，最近的在前 | 主页与 CV 的 Education |
 | researchExperience | 科研、实习或工作经历 | CV 的 Experience；showOnHomepage: true 时也出现在主页 Experience |
 | skills | 技能，没有就写 [] | 仅 CV |
@@ -72,26 +75,27 @@ About Me 现在完全由你写出的文字决定。修改侧栏的 role、depart
 researchInterests: ["方向一", "方向二", "方向三"],
 ```
 
-主页显示三个并列词语，CV 显示同样的词语。
+主页显示三个并列词语。CV 使用 researchStatement 中的完整研究介绍；未填写时才使用上述关键词。
 
 ### 论文填写规则
 
 - title：完整标题。
 - authors：严格按实际作者顺序填写全部作者，人数不限；本人署名加 me: true，不会改变排序。
 - 作者 name 应与论文署名完全一致，不随网站显示姓名自动改变。
+- 共同一作在对应作者后添加 coFirst: true，自动显示上标 †；Publications 下方自动出现“†: Co-first Author”。me: true 只突出本人，不表示共同一作。标记均应以论文实际署名为准。
 - year / venue：年份与期刊、会议或预印本平台。
 - paperUrl / projectUrl：论文链接、项目地址；没有项目就留空字符串。
 - image：可选的配图路径，没有就留空字符串。
 
 新增论文：在 publications 的方括号内复制一整条花括号记录，记录之间用英文逗号分隔。主页、CV 和每篇论文的 Copy citation 都会同步更新。
 
-主页与 CV 使用同一份论文资料、作者顺序和精简作者规则。作者不超过 6 位时显示全部姓名；超过 6 位时显示前三位、所有标有 me: true 的本人署名以及最后一位，中间使用省略号，实际顺序不变。主页保留 Show all … authors 和 Copy citation，复制引用使用全部作者。CV 则按参考简历使用纯文字引文：引号中的标题、精简作者名单、斜体发表信息；本人姓名加下划线，不再出现按钮或作者展开控件。CV 标题可点击打开论文，Google Scholar 完整列表链接放在 Publications 标题下。
+主页与 CV 使用同一份论文资料、作者顺序和精简作者规则。作者不超过 6 位时显示全部姓名；超过 6 位时显示前三位、所有 coFirst: true 的共同一作、标有 me: true 的本人署名以及最后一位，中间使用省略号，实际顺序不变。主页保留 Show all … authors 和 Copy citation，复制引用使用全部作者。CV 使用加粗论文标题、精简作者名单和斜体发表信息，本人姓名加粗，标题可点击打开论文。Google Scholar 链接放在 CV 顶部联系方式行。
 
 每篇论文只需填写标题、作者、年份、发表平台和链接；不再填写 type、summary 或 status。配图 image 是可选项，没有配图时卡片会以纯文字排版。
 
 ### 教育、科研经历与空栏目
 
-每条记录包含 period（时间）、title（学位/职位）、organization（机构）、location（地点）、details（补充说明列表）。同一份记录同步到主页和 CV；主页采用网页布局，CV 按参考简历使用紧凑的纯文字条目，日期靠右、学位斜体、补充说明缩进。地点仍保存在资料中，CV 不额外重复地点行。
+每条记录包含 period（时间）、title（学位/职位）、organization（机构）、location（地点）、details（补充说明列表）。教育记录可填写 department（院系）。同一份记录同步到主页和 CV；CV 中机构名称加粗，日期与地点靠右，学位和职位为斜体，正文统一左对齐。
 
 教育记录可选填 logo（校徽图片路径），例如：
 
@@ -133,9 +137,32 @@ news: [],
 
 正式模式（templatePreview: false）会隐藏没填写地址的社交链接。CV 链接始终在侧栏最后。
 
+### 开源项目与奖项
+
+openSourceProjects 只用于 CV 的独立栏目，放在 Publications 后。每条记录使用 name、url、role、description、stars、starsAsOf。stars 为仓库整体关注度；starsAsOf 使用 YYYY-MM-DD 格式，例如 2026-11-29。它们是带日期的记录，不会随 GitHub stars 数实时变化；需要更新时修改这两个字段。role 只描述本人已确认的身份或具体工作。
+
+awards 同时用于主页和 CV，只维护一份记录即可。当前记录示例：
+
+```js
+awards: [
+  {
+    year: "2026",
+    competition: "MCM/ICM",
+    role: "Team Captain",
+    result: "Finalist (Top 1-2%)",
+    details: [
+      "Mathematical Contest in Modeling / Interdisciplinary Contest in Modeling",
+      "Organizer: [COMAP](https://www.contest.comap.com/undergraduate/contests/mcm/contests/2026/results/)",
+    ],
+  },
+],
+```
+
+主页显示年份、身份、奖项与比赛名称；CV 显示完整信息。原来的纯文字奖项写法仍受支持。无奖项时填写 awards: []，主页与 CV 均隐藏对应栏目。
+
 ## PDF 导出
 
-CV 的版式以 [Qiusi Zhan 的参考 PDF](https://zqs1943.github.io/images/Resume_QiusiZhan.pdf) 为准：相同的 TeX Gyre Termes X 字体、Letter 纸张、半英寸左右页边距、正常字重的小型大写栏目标题和细横线、紧凑条目与右对齐日期。姓名居中，下一行仅保留带标签的 Email、Homepage、Github 完整地址；Google Scholar 在 Publications 栏目下。其他社交链接仍保留在主页。手机端空间不足时自动换行。
+CV 采用已确认的 Jiahang Bai 参考版式：TeX Gyre Termes X 衬线字体、Letter 纸张、蓝色加粗栏目标题与细线、统一左对齐正文、右对齐日期与地点。姓名使用正常大小写并居中加粗，下方为 cvHeadline、个人主页及独立的 Email / GitHub / Google Scholar / ORCID 链接行。Research Interests 位于 Education 前，Open-source Projects 位于 Publications 后。手机端空间不足时自动换行。
 
 CV 样式独立保存在 cv.css，不再继承主页的配色和卡片样式。字体保存在 assets/fonts/，随网站加载，其来源、版权和许可见该目录的 NOTICE.md、GUST-FONT-LICENSE.txt 和 LPPL-1.3c.txt。
 

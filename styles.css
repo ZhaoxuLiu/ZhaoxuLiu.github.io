@@ -457,6 +457,9 @@ button {
   margin-top: 11px;
 }
 
+.author-contribution { font-size: 0.72em; line-height: 0; vertical-align: super; }
+.author-legend { margin: 0 0 20px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+
 .author-disclosure summary {
   display: block;
   list-style: none;
