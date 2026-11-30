@@ -44,6 +44,7 @@ I am always glad to exchange ideas about research and potential collaborations. 
 
   // 新闻只在主页展示，不会加入 CV。没有新闻时填写 []。
   news: [
+    { date: "2026-11", text: "Our survey on reliable RSI is now available online."},
     { date: "2026-08", text: "Our survey on graph engineering is now available online." },
     { date: "2026-05", text: "We are awarded Finalist(Top 1-2%) at MCM/ICM." },
   ],
@@ -74,7 +75,7 @@ I am always glad to exchange ideas about research and potential collaborations. 
       venue: "arXiv:2611.37168",
       image: "",
       paperUrl: "https://arxiv.org/abs/2611.37168",
-      projectUrl: "",
+      projectUrl: "https://github.com/DEEP-JLU/Awesome-RSI",
     },
     {
       title: "Graph Engineering in the Era of LLM Agents: From Individual Intelligence to System Intelligence",
