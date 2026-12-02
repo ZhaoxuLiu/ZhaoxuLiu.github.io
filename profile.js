@@ -15,7 +15,7 @@ window.ACADEMIC_PROFILE = {
   location: "Changchun, China",
   email: "zhaoxvliu@gmail.com",
   homepage: "https://zhaoxuliu.github.io/", // CV 顶部的个人主页链接。
-  photo: "", // 先上传照片，例如 assets/portrait.jpg，再填这个路径。
+  photo: "assets/zhaoxu-liu-portrait.jpg", // 更换照片时，先上传图片，再更新这里的路径。
 
   // 空字符串表示尚未填写；正式模式下会自动隐藏没有地址的链接。
   links: {
